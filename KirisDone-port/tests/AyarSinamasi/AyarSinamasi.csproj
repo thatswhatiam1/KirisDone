@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ayar sekmesindeki tiklerin BUTUN bilesimlerini kosturup her kirmizi
+       cizgiyi tek tek sinar. Arayuze bagimli (varsayilan parametreleri
+       oradan okuyor), o yuzden net8.0-windows. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KirisDone.Core\KirisDone.Core.csproj" />
+    <ProjectReference Include="..\..\src\KirisDone.Ui\KirisDone.Ui.csproj" />
+  </ItemGroup>
+
+</Project>

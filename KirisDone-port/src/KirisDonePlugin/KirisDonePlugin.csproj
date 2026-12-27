@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ETABS'e kaydedilen DLL budur. Is mantigi YOKTUR - CSI'nin zorunlu kildigi
+    cPlugin sozlesmesini karsilar ve arayuzu acar.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- Plugin kendi .deps.json'ini uretir; bagimliliklar izole yuklenir.
+         CSI'nin .NET 8 plugin ornegi bunu zorunlu tutuyor. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!--
+      KRITIK: AssemblyName = RootNamespace = cPlugin.cs'teki namespace.
+      ETABS plugin sinifini "<AssemblyAdi>.cPlugin" TAM adiyla arar; uyusmazsa
+      "Value cannot be null. (Parameter 'type')" hatasi verir.
+      Ad icinde NOKTA YOK - ad ayristirma belirsizligini onlemek icin.
+      (myTBDYplugin'de bedeli odenmis bilgi.)
+    -->
+    <AssemblyName>KirisDonePlugin</AssemblyName>
+    <RootNamespace>KirisDonePlugin</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KirisDone.Core\KirisDone.Core.csproj" />
+    <ProjectReference Include="..\KirisDone.Ui\KirisDone.Ui.csproj" />
+    <ProjectReference Include="..\KirisDone.Etabs\KirisDone.Etabs.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\CsiApiReference.props" />
+
+</Project>

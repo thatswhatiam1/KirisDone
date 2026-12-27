@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Arayuz - IKI KABUK da bunu kullanir (ETABS plugin ve bagimsiz exe).
+    ETABS'i BILMEZ: canli model okuma KirisDone.Etabs'ta, arayuz onu
+    yalnizca IGirdiKaynagi arkasindan gorur.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KirisDone.Ui</AssemblyName>
+    <RootNamespace>KirisDone.Ui</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KirisDone.Core\KirisDone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Kabuklar arayuzun toplu-kosum uyelerini goruyor. Bunlar genel API
+      degil, DOGRULAMA icin var: toplu kosum pencerenin kendi ayarlarini
+      okuyor, boylece arayuzun varsayilanlari da sinanmis oluyor.
+    -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>KirisDone</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>KirisDonePlugin</_Parameter1>
+    </AssemblyAttribute>
+    <!-- EtabsToplu (tests/EtabsToplu): .e2k/.edb'yi ETABS API ile acip cozen, sonra eklentinin
+         yaptigini bassiz yapan dogrulama araci (2026-10-10). -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>EtabsToplu</_Parameter1>
+    </AssemblyAttribute>
+    <!-- KirisDoneMcp (mcp/KirisDone.Mcp): acik ETABS'a baglanip ayni toplu kosumu yapan MCP sunucusu (2026-12-27). -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>KirisDoneMcp</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+<Project>
+
+  <!--
+    CSiAPIv1 referansi - tek yerden yonetilir.
+
+    Normal derleme:  dotnet build
+      -> ETABS kurulumundaki gercek CSiAPIv1.dll referans alinir.
+
+    ETABS baska klasordeyse:
+      dotnet build -p:EtabsPath="C:\Program Files\Computers and Structures\ETABS 22"
+  -->
+
+  <PropertyGroup>
+    <EtabsPath Condition="'$(EtabsPath)' == ''">C:\Program Files\Computers and Structures\ETABS 23</EtabsPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      KRITIK: Private=false + ExcludeAssets=runtime
+      CSiAPIv1.dll cikti klasorune KOPYALANMAMALIDIR. Kopyalanirsa ETABS'in
+      kendi yukledigi tiplerle cakisir ve plugin InvalidCastException ile
+      duser. DLL her zaman host ETABS'ten gelir - surum bagimsizliginin da
+      anahtari budur. (myTBDYplugin'de bedeli odenmis bilgi.)
+    -->
+    <Reference Include="CSiAPIv1">
+      <HintPath>$(EtabsPath)\CSiAPIv1.dll</HintPath>
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </Reference>
+  </ItemGroup>
+
+</Project>

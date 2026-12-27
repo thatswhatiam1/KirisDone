@@ -1,0 +1,26 @@
+<Project>
+
+  <!--
+    Kaynak Google Drive'da, derleme ciktisi (bin / obj) YEREL DISKTE.
+
+    Sebep: Google Drive surucusu bellek eslemeli dosya acmaya izin vermiyor;
+    .NET'in CreateAppHost adimi exe uretemiyordu (port bu yuzden once C:\
+    altindaydi). Ciktiyi yerel diske almak sorunu kokten cozer ve Drive'in
+    binlerce ara dosyayi esitlemeye calismasini da onler.
+
+    Yer:  %LOCALAPPDATA%\KirisDone-derleme\<proje adi>\bin  ve  \obj
+    Ornek eklenti ciktisi:
+          %LOCALAPPDATA%\KirisDone-derleme\KirisDonePlugin\bin\Release\net8.0-windows
+
+    Bu dosya depo kokunde: KirisDone-port\ ve araclar\ altindaki BUTUN
+    projeleri kapsar. LOCALAPPDATA yoksa (Linux) varsayilan bin/obj kullanilir.
+  -->
+  <PropertyGroup Condition="'$(LOCALAPPDATA)' != ''">
+    <KirisDoneDerleme>$(LOCALAPPDATA)\KirisDone-derleme</KirisDoneDerleme>
+    <BaseIntermediateOutputPath>$(KirisDoneDerleme)\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(KirisDoneDerleme)\$(MSBuildProjectName)\bin\</BaseOutputPath>
+    <!-- Eski yerel bin/obj kalintilari derlemeye karismasin -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin\**;obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,78 @@
+KirisDone - surum bilgisi
+=========================
+
+Surum : v12 (2026-11-09)
+
+v10'a (2026-10-13) gore farklar
+--------------------------------
+
+ 1. ETABS ALT SINIRI DEGISMEZ KURAL
+    - Hicbir yerde ETABS cm2'sinin altina inilmez; elle secim dahil. Asan elle secim
+      uygulanmaz, bayrakla soylenir ("ELLE ... UYGULANMADI").
+
+ 2. ILAVE YERLESIMI
+    - Ilave once tek sirada en cok adede cikar, sonra cap buyur (montaj + 1 kademeye kadar);
+      ikinci sira son care.
+    - Mesnet ustu iki siraya dusecekse montaj capi buyutulur (komsu kiris dahil).
+
+ 3. KESME
+    - Element Forces icin birden cok kombinasyon listeden secilir; yalniz onlar okunur,
+      tasarim kesmesi bunlarin en buyugu. Mp/Vdy yalniz bilgi.
+    - Buyuk modelde ETABS donmasin diye kuvvet tablosu yalniz secilen kombinasyonlarla okunur
+      (gorunum secimi gecici daraltilir, sonra geri yuklenir).
+
+ 4. 2. SAYFA YENIDEN
+    - Kat plani (tikla / Ctrl+tikla, tekerlek, surukle), temsili kiris kilifi: tiklanan
+      bolgenin matrisi acilir. Geri al / yinele / kopyala / yapistir, elle secimi sil.
+    - Matris icerigi kadar (gri bosluk yok); gunluk paneli her sekmede altta.
+
+ 5. TUTARLILIK
+    - Surekli montaj/alt tikinde "DIZIDEN" notu kayboluyordu; artik hangi kiristen geldigi
+      yaziyor ve secimden sonra degisen her kirise "SECIMDEN SONRA DEGISTI" ekleniyor.
+    - TBDY duzeltme dongusu oturuyor: "MESNET ALTI DONATISI YETERSIZ" kalmiyor.
+
+ 6. ILAVE: AZ CUBUK / KALIN CAP AYARI (Ayarlar > Yerlesim)
+    - Ayni alani daha az cubukla karsilayan secenek, verilen orana kadar fazla celige
+      ragmen tercih edilir (2O14 yerine 1O20). Sira sayisini artirmaz.
+    - Matris ilave hucrelerini artik "sigmiyor" diye yanlis kirmizi gostermiyor.
+
+ 7. ENINE DUZEN, KOLON GIBI KIRIS, KESIT CIZIMI
+    - Dusey etriye kollari montaj cubuklarina simetrik; ic kapali etriye + ciroz. Ayarlar >
+      Yerlesim: "Dusey etriye kollari arasi en cok (mm)".
+    - 1. sayfa: eksenel kuvvet kombinasyonlari. |N| > 0.10 Ac fck ise kiris KOLON GIBI
+      donatilir (TBDY 7.4.1.2): iki yonde sargi, yan yuz donatisi, yatay cirozlar.
+    - Acilim DXF'inde her kirisin I ve J ucunda kesit cizimi.
+
+    - Her kiriste en az bir ic etriye (Ayarlar > Yerlesim, varsayilan acik).
+    - Kolon gibi kiris: yan yuz cubuklari en az 13 cm arayla, capi egilme capindan kucuk
+      degil; P-M3 kontrolu (TS500) uclarda ve aciklikta, yetmezse yan yuz capi buyur.
+
+ 9. ILAVE: cok cubuklu (iki sira) ilavede cap buyutulur, adet duser (11O20 -> 6O28 gibi).
+
+10. DONE DUZENLE (2. sayfa)
+    - Elle montaj buyutulunce ilave ihtiyaci hemen duser.
+    - Uyarilar kisa, renkli maddeler (kirmizi / turuncu / gri); ayrinti ipucunda.
+
+11. Sinamalar: GercekModel (10 ayar bilesimi), CirozTablosu, Puanlama, YonetmelikSinama, EnineDuzen.
+
+12. SENTETIK SINAMA DUZELTMELERI (2026-11-09)
+    - Montaj iki siradayken mesnet ustu sira sayisi dogru (eskiden bir eksik).
+    - Sureklilikten gelen montaj/alt icin sira sayisi kirisin kendi genisligiyle.
+    - Konsol serbest ucu: cubuk betonun icinde biter, ust donati asagi kancali,
+      konsol ilavesi serbest uca kadar; acilimda serbest ucta kolon bandi yok.
+    - Orta bolgede kuvvet istasyonu olmasa da orta bolge kesmesi kontrol edilir.
+    - Montaj kalinlasinca / ortak ilave degisince TBDY tabani yeniden kurulur.
+    - Zarfta ayni kirise iki kesit adi gelince cokme giderildi.
+    - Arac: araclar\sentetik-sinama\SINA.cmd (uretilmis modellerle toplu sinama).
+    - Puanli secimde mesnet ustu 3 sira olan aday daha az sirali aday varken one cikmaz.
+    - Konsollara kisa kiris kurali uygulanmaz.
+    - Kolon gibi kiriste sarilma boyu = max(2h, kolon kurali).
+    - 25 cm ve daha dar kiriste montaj/alt adet tabani 3 (eskiden 4, hep iki sira oluyordu).
+
+13. DONE DUZENLE (2. sayfa) DUZELTMELERI (2026-11-09)
+    - Matris 25 adede kadar; cap seceneklerine O32, O36, O40 eklendi.
+    - "Ilave koyma": ortak mesnette komsu istiyorsa sebep yazilir, komsunun montajini
+      esitleyip ilaveyi kaldirmayi onerir.
+    - Tali kurali elle verilen ilaveyi artik silmiyor.
+    - Mesnet alti kontrolu DTS 3-4'te %30.
+    - DONE paftasinda "GOVDE 0O0" yazilmiyor.

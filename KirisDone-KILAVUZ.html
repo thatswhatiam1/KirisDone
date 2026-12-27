@@ -1,0 +1,783 @@
+<title>KirisDone Kılavuzu</title>
+
+<style>
+:root{
+  --zemin:#F5F6F4;
+  --yuzey:#FFFFFF;
+  --yuzey2:#EFF1EE;
+  --murekkep:#1B2426;
+  --soluk:#5C6A6C;
+  --aks:#255C79;
+  --aks-zemin:#E7EFF3;
+  --pas:#A8492A;
+  --pas-zemin:#F7EBE6;
+  --yesil:#3D6B4C;
+  --yesil-zemin:#E8F0EA;
+  --cizgi:#D9DDD9;
+  --golge:0 1px 2px rgba(27,36,38,.06), 0 4px 14px rgba(27,36,38,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --zemin:#14181A; --yuzey:#1C2124; --yuzey2:#232A2D;
+    --murekkep:#E4E8E6; --soluk:#9AA8AA;
+    --aks:#7FB6D4; --aks-zemin:#1D2C34;
+    --pas:#E0855F; --pas-zemin:#31211B;
+    --yesil:#82BC95; --yesil-zemin:#1C2823;
+    --cizgi:#323A3D;
+    --golge:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --zemin:#14181A; --yuzey:#1C2124; --yuzey2:#232A2D;
+  --murekkep:#E4E8E6; --soluk:#9AA8AA;
+  --aks:#7FB6D4; --aks-zemin:#1D2C34;
+  --pas:#E0855F; --pas-zemin:#31211B;
+  --yesil:#82BC95; --yesil-zemin:#1C2823;
+  --cizgi:#323A3D;
+  --golge:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--zemin); color:var(--murekkep);
+  font-family:"IBM Plex Sans",-apple-system,Segoe UI,system-ui,sans-serif;
+  font-size:16px; line-height:1.62; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+code,kbd,.yol{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+
+/* ---------- yerlesim ---------- */
+.sayfa{display:grid; grid-template-columns:1fr; gap:0; max-width:1260px; margin:0 auto}
+@media(min-width:1040px){
+  .sayfa{grid-template-columns:264px minmax(0,1fr); gap:48px; padding:0 32px}
+}
+
+header.ust{
+  grid-column:1/-1; padding:56px 24px 28px; border-bottom:1px solid var(--cizgi);
+  margin-bottom:36px;
+}
+@media(min-width:1040px){header.ust{padding:64px 0 30px}}
+.etiket{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--aks); margin:0 0 12px;
+}
+h1{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:clamp(30px,4.4vw,46px);
+  line-height:1.1; margin:0 0 14px; text-wrap:balance; letter-spacing:-.015em;
+}
+.ozet{max-width:66ch; color:var(--soluk); font-size:17px; margin:0}
+.kunye{
+  display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:22px;
+  font-size:13px; color:var(--soluk); font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+.kunye b{color:var(--murekkep); font-weight:500}
+
+nav.icindekiler{padding:0 24px 28px}
+@media(min-width:1040px){
+  nav.icindekiler{
+    position:sticky; top:24px; align-self:start; padding:0 0 40px;
+    max-height:calc(100vh - 48px); overflow:auto;
+  }
+}
+nav.icindekiler h2{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-size:12px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--soluk); margin:0 0 12px;
+}
+nav.icindekiler ol{list-style:none; margin:0; padding:0; counter-reset:b}
+nav.icindekiler li{counter-increment:b; margin:0 0 2px}
+nav.icindekiler a{
+  display:flex; gap:10px; text-decoration:none; color:var(--murekkep);
+  padding:5px 10px; border-radius:5px; font-size:14px; line-height:1.35;
+}
+nav.icindekiler a::before{
+  content:counter(b,decimal-leading-zero); color:var(--soluk);
+  font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:12px; padding-top:2px;
+}
+nav.icindekiler a:hover{background:var(--yuzey2); color:var(--aks)}
+
+main{padding:0 24px 96px; min-width:0}
+@media(min-width:1040px){main{padding:0 0 120px}}
+
+section{margin:0 0 60px; scroll-margin-top:24px}
+h2{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:27px; line-height:1.2;
+  margin:0 0 6px; letter-spacing:-.01em; text-wrap:balance;
+}
+h2 .no{
+  font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:14px; font-weight:400;
+  color:var(--aks); display:block; margin-bottom:6px; letter-spacing:.06em;
+}
+h3{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:600; font-size:18px;
+  margin:30px 0 8px; letter-spacing:-.005em;
+}
+h4{font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:600; font-size:15px; margin:22px 0 6px}
+p{margin:0 0 14px; max-width:74ch}
+ul,ol.liste{margin:0 0 16px; padding-left:22px; max-width:74ch}
+li{margin:0 0 6px}
+a{color:var(--aks)}
+hr{border:0; border-top:1px solid var(--cizgi); margin:34px 0}
+strong{font-weight:600}
+
+/* ---------- bilesenler ---------- */
+.kutu{
+  background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px;
+  padding:18px 20px; margin:0 0 18px; box-shadow:var(--golge);
+}
+.kutu > :last-child{margin-bottom:0}
+
+.not{
+  border-left:3px solid var(--aks); background:var(--aks-zemin);
+  padding:14px 18px; border-radius:0 6px 6px 0; margin:0 0 18px;
+}
+.uyari{
+  border-left:3px solid var(--pas); background:var(--pas-zemin);
+  padding:14px 18px; border-radius:0 6px 6px 0; margin:0 0 18px;
+}
+.not > :last-child,.uyari > :last-child{margin-bottom:0}
+.not b,.uyari b{font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:600}
+.uyari b{color:var(--pas)}
+
+pre{
+  background:var(--yuzey2); border:1px solid var(--cizgi); border-radius:6px;
+  padding:13px 15px; overflow-x:auto; font-size:13.5px; line-height:1.55;
+  margin:0 0 18px;
+}
+pre code{color:var(--murekkep)}
+p code,li code,td code{
+  background:var(--yuzey2); border:1px solid var(--cizgi); border-radius:4px;
+  padding:1px 5px; font-size:13px;
+}
+
+.tablo-sar{overflow-x:auto; margin:0 0 20px; border:1px solid var(--cizgi); border-radius:8px; background:var(--yuzey)}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:480px}
+th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--cizgi); vertical-align:top}
+th{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:600; font-size:12.5px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--soluk);
+  background:var(--yuzey2); white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td.tek{white-space:nowrap; font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:13px}
+.sayi{font-variant-numeric:tabular-nums; text-align:right}
+
+.rozet{
+  display:inline-block; font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:11.5px;
+  padding:2px 7px; border-radius:4px; border:1px solid var(--cizgi);
+  background:var(--yuzey2); color:var(--soluk); white-space:nowrap;
+}
+.rozet.v{background:var(--yesil-zemin); color:var(--yesil); border-color:transparent}
+.rozet.u{background:var(--pas-zemin); color:var(--pas); border-color:transparent}
+
+dl.alan{margin:0 0 18px}
+dl.alan dt{
+  font-family:Archivo,"Segoe UI",system-ui,sans-serif; font-weight:600; font-size:15px;
+  margin:18px 0 3px; color:var(--murekkep);
+}
+dl.alan dt:first-child{margin-top:0}
+dl.alan dd{margin:0; color:var(--soluk); max-width:74ch}
+dl.alan dd b{color:var(--murekkep)}
+
+.adim{counter-reset:a; list-style:none; padding:0; margin:0 0 20px}
+.adim li{
+  counter-increment:a; position:relative; padding-left:40px; margin:0 0 14px;
+  max-width:72ch;
+}
+.adim li::before{
+  content:counter(a); position:absolute; left:0; top:1px;
+  width:26px; height:26px; border-radius:50%; background:var(--aks); color:#fff;
+  display:grid; place-items:center; font-family:Archivo,"Segoe UI",system-ui,sans-serif;
+  font-size:13px; font-weight:600;
+}
+:root[data-theme="dark"] .adim li::before{color:#101416}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .adim li::before{color:#101416}}
+
+footer{
+  grid-column:1/-1; border-top:1px solid var(--cizgi); padding:26px 24px 60px;
+  color:var(--soluk); font-size:13.5px;
+}
+@media(min-width:1040px){footer{padding:26px 0 60px}}
+</style>
+
+<div class="sayfa">
+
+<header class="ust">
+  <p class="etiket">Kullanım Kılavuzu</p>
+  <h1>KirisDone</h1>
+  <p class="ozet">
+    ETABS'ın beton kiriş tasarım çıktısını okuyup her kiriş için montaj, alt,
+    mesnet ilavesi ve gövde donatısını seçen, sonucu pafta, Excel ve CSV olarak
+    veren masaüstü programı. Hem tek başına hem ETABS içinde eklenti olarak çalışır.
+  </p>
+  <p class="kunye">
+    <span>Sürüm <b>v7</b></span>
+    <span>Yönetmelik <b>TS 500 / TBDY 2018</b> · <b>ACI 318-19</b></span>
+    <span>Çalışma zamanı <b>.NET 8</b></span>
+  </p>
+</header>
+
+<nav class="icindekiler">
+  <h2>İçindekiler</h2>
+  <ol>
+    <li><a href="#ne-yapar">Program ne yapar</a></li>
+    <li><a href="#kurulum">Kurulum</a></li>
+    <li><a href="#export">ETABS'tan ne alınmalı</a></li>
+    <li><a href="#sayfa1">1. sekme — Done Üret</a></li>
+    <li><a href="#sayfa2">2. sekme — Done Düzenle</a></li>
+    <li><a href="#sayfa3">3. sekme — Ayarlar</a></li>
+    <li><a href="#profil">Ayarlarım</a></li>
+    <li><a href="#karar">Program neye göre karar veriyor</a></li>
+    <li><a href="#cikti">Çıktılar</a></li>
+    <li><a href="#bayrak">Uyarı ve bayrak sözlüğü</a></li>
+    <li><a href="#sinir">Bilinen sınırlar</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================================================ -->
+<section id="ne-yapar">
+  <h2><span class="no">01</span>Program ne yapar</h2>
+
+  <p>
+    ETABS beton kiriş tasarımını çalıştırdığınızda her kiriş için gereken donatı
+    <em>alanını</em> verir, çubuk adedini ve çapını vermez. KirisDone bu noktadan
+    devralır: talebi okur, seçtiğiniz çap listesinden adet ve çap seçer, yönetmelik
+    kurallarını uygular, sonucu çizim ve tabloya döker.
+  </p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Adım</th><th>Ne oluyor</th></tr></thead>
+      <tbody>
+        <tr><td class="tek">1 · Oku</td><td>ETABS export'u okunur, kesit ölçüleri ve talepler çıkarılır</td></tr>
+        <tr><td class="tek">2 · Kesme</td><td>Kesme tahkiki yapılır, çiroz adedi belirlenir</td></tr>
+        <tr><td class="tek">3 · Seç</td><td>Montaj, alt, mesnet ilavesi ve gövde donatısı seçilir</td></tr>
+        <tr><td class="tek">4 · Süreklilik</td><td>Sürekli dizilerde donatı eşitlenir, komşu kirişlerde ilave ortaklaştırılır</td></tr>
+        <tr><td class="tek">5 · Denetle</td><td>Yönetmelik oranları sağlanan donatı üzerinden yeniden kontrol edilir</td></tr>
+        <tr><td class="tek">6 · Yaz</td><td>Pafta, açılım, Excel, CSV ve kirdet dosyaları yazılır</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="not">
+    <p>
+      <b>Programın söz verdiği şey.</b> Kullanıcının gördüğü son değer her yerde
+      aynıdır: 2. sekmede, done paftasında, açılım paftasında, Excel'de, CSV'de ve
+      kirdet dosyasında. Bu bir varsayım değil, her sürümde on farklı ayar
+      bileşimiyle otomatik olarak sınanıyor.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="kurulum">
+  <h2><span class="no">02</span>Kurulum</h2>
+
+  <p>Paketin adı <code>KirisDone-kurulum.zip</code>. Klasörün tamamını kopyalayın, tek dosyayı değil.</p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>İçerik</th><th>Ne işe yarar</th></tr></thead>
+      <tbody>
+        <tr><td class="tek">KUR.cmd</td><td>ETABS eklentisini kurar, çift tıklanır</td></tr>
+        <tr><td class="tek">eklenti\</td><td>ETABS'ın içine gömülen sürüm</td></tr>
+        <tr><td class="tek">bagimsiz\</td><td>ETABS'sız çalışan <code>KirisDone.exe</code></td></tr>
+        <tr><td class="tek">SURUM.txt</td><td>Bu paketin ne zaman, neyden üretildiği ve sürüm notları</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bağımsız program</h3>
+  <ol class="adim">
+    <li>Zip'i bir klasöre çıkarın.</li>
+    <li><code>bagimsiz\BASLAT.cmd</code> dosyasına çift tıklayın.</li>
+  </ol>
+
+  <div class="uyari">
+    <p>
+      <b>Tek önkoşul.</b> O bilgisayarda <b>.NET 8 Desktop Runtime (x64)</b> kurulu
+      olmalı. Sade &ldquo;Runtime&rdquo; yetmez, program Windows Forms kullanıyor.
+      İndirme adresi <code>dotnet.microsoft.com/download/dotnet/8.0</code>.
+    </p>
+  </div>
+
+  <h3>ETABS eklentisi</h3>
+  <ol class="adim">
+    <li><b>ETABS'ı kapatın.</b> Açıkken eklenti dosyaları kilitli olur, kurulum durur ve sizi uyarır.</li>
+    <li>Kökteki <code>KUR.cmd</code> dosyasına çift tıklayın. Betik ETABS'ı kendi bulur, sürümünü kontrol eder ve dosyaları <code>C:\ETABSPlugins\KirisDone-v5</code> altına kopyalar.</li>
+    <li>ETABS'ı açın, <b>Tools</b> menüsünden çalıştırın.</li>
+  </ol>
+
+  <p>
+    Eklenti için ayrıca .NET kurmaya gerek yok; ETABS 23 zaten .NET 8 üzerinde
+    çalışıyor ve eklenti onun çalışma zamanını kullanıyor. Daha eski, .NET
+    Framework tabanlı bir ETABS bu eklentiyi yükleyemez ve <code>KUR.cmd</code>
+    bunu kurulumdan önce söyler.
+  </p>
+
+  <h3>Sonraki güncellemeler</h3>
+  <p>
+    Geliştirme makinesinde kaynak değiştikten sonra eklentiyi tazelemek için
+    <code>GUNCELLE.cmd</code> çalıştırılır. Her seferinde yeniden derler, o yüzden
+    eski dosya kopyalama riski yoktur. Eklenti kaydı aynı klasörü gösterdiği için
+    ETABS'ta yeniden kaydetmeye gerek kalmaz.
+  </p>
+</section>
+
+<!-- ================================================ -->
+<section id="export">
+  <h2><span class="no">03</span>ETABS'tan ne alınmalı</h2>
+
+  <p>
+    Program <b>tek bir .xlsx export</b> okur. ETABS'ta <b>Display &rsaquo; Show
+    Tables</b> ile aşağıdaki tabloları aynı export'a dahil edin. Eklenti olarak
+    çalıştırdığınızda açık modelden doğrudan okunur, export gerekmez.
+  </p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Tablo</th><th>Durum</th><th>Olmazsa ne olur</th></tr></thead>
+      <tbody>
+        <tr><td class="tek">Concrete Beam Flexure Envelope</td><td><span class="rozet u">zorunlu</span></td><td>Program çalışmaz</td></tr>
+        <tr><td class="tek">Frame Assignments - Section Properties</td><td><span class="rozet u">zorunlu</span></td><td>Kesit adı bulunamaz</td></tr>
+        <tr><td class="tek">Beam Object Connectivity</td><td><span class="rozet u">zorunlu</span></td><td>Süreklilik ve boy bilinmez</td></tr>
+        <tr><td class="tek">Point Object Connectivity</td><td><span class="rozet u">zorunlu</span></td><td>Kirişler çizilemez</td></tr>
+        <tr><td class="tek">Frame Section Property Definitions<br>— Concrete Rectangular</td><td><span class="rozet v">önerilir</span></td><td>Kesit ölçüleri <b>addan</b> ayrıştırılır; ad <code>B40X60</code> kalıbında değilse kiriş donatısız kalır</td></tr>
+        <tr><td class="tek">Concrete Beam Design Summary</td><td><span class="rozet v">önerilir</span></td><td>Burulma hesaba katılmaz</td></tr>
+        <tr><td class="tek">Element Forces - Beams</td><td><span class="rozet v">önerilir</span></td><td>Çiroz yalnız genişlik kuralından gelir, kesme tahkiki sayfaları üretilemez</td></tr>
+        <tr><td class="tek">Frame Assignments - End Length Offsets</td><td><span class="rozet v">önerilir</span></td><td>Net açıklık yerine aks boyu kullanılır, kısa kiriş tespiti güvenilmez olur</td></tr>
+        <tr><td class="tek">Column Object Connectivity</td><td><span class="rozet">iyi olur</span></td><td>Mesnet kolon ölçüleri bilinmez, düz kenetlenme varsayılır</td></tr>
+        <tr><td class="tek">Frame Assignments - Local Axes</td><td><span class="rozet">iyi olur</span></td><td>Dönük kolonlarda gömme derinliği yanlış çıkar</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="not">
+    <p>
+      <b>Birimler kendiliğinden çözülüyor.</b> Donatı alanı sütunu <code>m²</code>,
+      <code>cm²</code> ya da <code>mm²</code> gelebilir; program birim satırını
+      okur. Yine de ortanca donatı alanı 0,5 cm²'nin altına düşerse veya 500
+      cm²'yi aşarsa &ldquo;bu koşumu kullanmayın&rdquo; uyarısı verir, çünkü o
+      durumda birim yanlış okunmuş demektir.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="sayfa1">
+  <h2><span class="no">04</span>1. sekme — Done Üret</h2>
+
+  <p>Ana ekran. Dosya seçimi, çap listeleri, parametreler, çıktı klasörü ve çalıştırma düğmesi burada.</p>
+
+  <h3>2) Kullanılabilir donatı çapları</h3>
+  <p>
+    Dört ayrı liste: <b>ilave</b>, <b>montaj</b>, <b>alt</b>, <b>gövde</b>.
+    Program yalnız işaretlediğiniz çaplardan seçer. Bu listeler şantiyedeki
+    stoğunuzu ya da tercihinizi anlatır.
+  </p>
+  <p>
+    Ø12 montaj ve alt için varsayılan olarak işaretli değildir: montaj adedi zaten
+    çiroz tabanıyla sabitlendiği için ince çap işçiliği azaltmaz, mesnet ilavesini
+    büyütür.
+  </p>
+  <p>
+    Seçtiğiniz çaplarla bazı kirişler çözülemiyorsa program bir çap önerir ve
+    <b>neden gerektiğini de yazar</b>. Örneğin listedeki kalın çapların o kesitte
+    sıraya sığmadığını söyler.
+  </p>
+
+  <h3>3) Parametreler</h3>
+
+  <dl class="alan">
+    <dt>Yönetmelik</dt>
+    <dd>
+      <b>TS 500 / TBDY</b> veya <b>ACI 318</b>. Seçim bütün hesap katmanına gider:
+      güvenlik formatı, kesme formülü, ρmin ve ρmax, kenetlenme ve bindirme boyu,
+      sarılma etriye aralığı, kapasite kesmesi. Çıktılardaki madde numaraları da
+      buna göre yazılır.
+    </dd>
+
+    <dt>Paspayı, etriye/çiroz çapı, asgari çiroz adedi</dt>
+    <dd>Yerleşim hesabının temel ölçüleri. Çiroz adedi buradaki değerle kesme tahkikinin istediğinin <b>büyüğü</b> alınır.</dd>
+
+    <dt>Çubuklar arası net aralık — en az / en çok</dt>
+    <dd>
+      <b>En az</b> varsayılanı 50 mm, mutlak taban 25 mm'dir ve altına inilemez.
+      Yerleşim her zaman <code>max(çubuk çapı, bu değer)</code> kadar boşluk bırakır;
+      sığmayan donatı ikinci sıraya geçer. <b>En çok</b> ise geniş kesitte az
+      çubukla oluşan açık aralığı engeller, yani adedi yukarı iter.
+    </dd>
+
+    <dt>fck, fyk</dt>
+    <dd>Kesme tahkiki ve donatı oranları bu iki değerden hesaplanır.</dd>
+
+    <dt>Etriye aralığı, sarılma s, etriye kol sayısı, dış etriye adedi</dt>
+    <dd>Kesme donatısının düzeni. Sarılma aralığını programın seçmesini isterseniz 3. sekmeden açabilirsiniz.</dd>
+
+    <dt>TASARIM kesmesi — D ile artırılmış kombinasyon</dt>
+    <dd>Kesme tahkikinde kullanılacak kombinasyon adı. Model okunduğunda liste kendiliğinden dolar.</dd>
+
+    <dt>Gövde donatısı h eşiği</dt>
+    <dd>Bu yüksekliğin üstündeki kirişlere gövde donatısı konur. Varsayılan 600 mm.</dd>
+
+    <dt>Sürekli üst / mesnet üstü oranı</dt>
+    <dd>
+      Açıklığı baştan başa geçen üst donatının, mesnetteki üst donatıya en az oranı.
+      <b>Yönetmelik tabanı 1/4</b>; daha küçük bir sayı girilirse program sessizce
+      1/4'e yükseltir. Bu kutu gerekli montaj alanını doğrudan belirler, bkz.
+      <a href="#karar">8. bölüm</a>.
+    </dd>
+
+    <dt>Deprem Tasarım Sınıfı</dt>
+    <dd>
+      <b>DTS 1, 1a, 2, 2a</b> seçilirse mesnetteki alt donatı, aynı mesnetteki üst
+      donatının %50'sinden az olamaz. <b>DTS 3, 3a, 4, 4a</b> seçilirse bu oran
+      %30'a iner. Varsayılan %50'dir. ACI profilinde böyle bir ayrım yok, seçim
+      sonucu değiştirmez.
+    </dd>
+
+    <dt>Mp / Mr oranı, düşey yük kombinasyonu</dt>
+    <dd>Kapasite kesmesi hesabı için. Ve = Vdy + (Mpi + Mpj) / ln.</dd>
+
+    <dt>Kenetlenme, bindirme, mesnet ilavesi ln/</dt>
+    <dd>
+      Açılım paftasının çubuk boylarını belirler. ACI seçiliyken kenetlenme ve
+      bindirme formülden geldiği için o iki kutu kapanır.
+    </dd>
+  </dl>
+
+  <div class="not">
+    <p>
+      <b>Doneler ile oyna.</b> Metrajı etkileyen serbest parametreleri tarar ve
+      karşılaştırma tablosu açar. Seçtiğiniz seçenek arayüze geri yazılır, yani
+      &ldquo;DONE Üret&rdquo;e bastığınızda o ayarlarla üretir.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="sayfa2">
+  <h2><span class="no">05</span>2. sekme — Done Düzenle</h2>
+
+  <p>
+    Üretilen doneyi kiriş kiriş görürsünüz ve istediğinizi elle değiştirebilirsiniz.
+    Sol tarafta kat ve kiriş listesi, sağ tarafta seçili kirişin dört matrisi:
+    montaj, alt, sol mesnet ilavesi, sağ mesnet ilavesi.
+  </p>
+
+  <h3>Matris nasıl okunur</h3>
+  <p>
+    Satırlar adedi, sütunlar çapı verir; hücredeki sayı o kombinasyonun alanıdır.
+    <span class="rozet v">yeşil</span> uygulanabilir, <span class="rozet u">kırmızı</span>
+    uygulanamaz. Kırmızı hücre <b>seçilemez</b> ve program sebebini söyler. Kutu
+    başlığında o rol için gereken alan yazar.
+  </p>
+  <p>
+    Montaj kutusunun başlığının üzerine gelirseniz gerekli alanın <b>tam dökümü</b>
+    çıkar: hangi terim kazandı, oran kaç, burulma payı ne kadar.
+  </p>
+
+  <h3>Elle müdahale</h3>
+  <ul>
+    <li>Bir hücre seçip <b>Seç</b> dediğinizde o kiriş elle işaretlenir.</li>
+    <li><b>Programa bırak</b> elle seçimi geri alır.</li>
+    <li>Mesnet ilavesi ve gövde için sıfır seçilebilir.</li>
+    <li>İlave çapı montaj çapını geçemez.</li>
+    <li>Elle müdahale koşumunda kesme hesabı tekrarlanmaz; çiroz ve etriye zaten asgariden seçilmiştir.</li>
+  </ul>
+
+  <p>
+    <b>Yalnızca elle değiştirilenler</b> kutusu listeyi müdahale ettiğiniz kirişlere
+    indirger. Elle seçimler ayrı bir dosyaya yazılır, sonraki koşumda korunur.
+  </p>
+</section>
+
+<!-- ================================================ -->
+<section id="sayfa3">
+  <h2><span class="no">06</span>3. sekme — Ayarlar</h2>
+
+  <div class="not">
+    <p>
+      <b>İki değişmez kural.</b> Hiçbir ayar yönetmelik sınırını gevşetemez; bir
+      ayar yönetmelikle çakışırsa yönetmelik kazanır ve durum bayraklanır. Komşu
+      kirişlerde mesnet ilavesinin ortaklaştırılması ayar değildir, her zaman açıktır.
+    </p>
+  </div>
+
+  <p>
+    Varsayılan hâli, bu sayfa eklenmeden önceki davranışın aynısıdır. Hiçbirine
+    dokunmazsanız çıktı değişmez. Her tikin açıklaması üzerine gelince çıkar.
+  </p>
+
+  <h3>İzin verilen montaj / alt donatı adetleri</h3>
+  <p>
+    Kesit genişliğine göre <b>kesin bir adet listesi</b>. Taban değil, listedir:
+    o genişlikteki kiriş yalnız yazdığınız adetlerden birini alır, aradaki sayıları
+    alamaz. Program en küçükten başlar, yukarı doğru dener, ilk tutan kazanır.
+  </p>
+  <ul>
+    <li>Genişlik <b>aralık olarak yazılmaz</b>. Kutu, projede gerçekten bulunan kesit genişliklerini listeler, o yüzden iki kural çakışamaz ve arada boşluk kalamaz.</li>
+    <li><b>Projedeki genişlikleri tara</b> düğmesi modeli okur. Tasarım çalıştırmaz, yalnız kesit tablolarını okur; 1700 kirişlik bir modelde bir saniyenin onda biri sürer.</li>
+    <li>Aynı genişlik için istediğiniz kadar satır yazabilirsiniz.</li>
+    <li>Listeye hiç yazılmayan genişlik <b>serbesttir</b>. Hangi genişliklerin kuralsız kaldığı ekranda adıyla yazar.</li>
+    <li>Satır silmek için soldaki gri başlıktan satırı seçip Delete'e ya da <b>Seçili satırı sil</b>'e basın.</li>
+    <li>Çiroz tabanı (2 + çiroz) bu listenin üstündedir; 2 ve 3 adet kullanılmaz.</li>
+  </ul>
+
+  <h3>Tikler</h3>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Tik</th><th>Ne yapar</th></tr></thead>
+      <tbody>
+        <tr><td>Montaj adedi ile alt donatı adedi eşit olsun</td><td>Etriye ve çiroz kancaları üstte ve altta aynı hizada donatı bulsun diye. Kapatırsanız her yüz kendi talebine iner; montaj şişirilmez.</td></tr>
+        <tr><td>Alt adedi montajı en çok şu kadar geçebilir</td><td>Kural <b>kapatılamaz</b>, yalnız sayısı değişir. Fark aşılırsa alt indirilmez, montaj yükseltilir.</td></tr>
+        <tr><td>İkinci sıra donatıya izin verme</td><td>Tek sıraya sığmayan kiriş bayraklanır, ikinci sıraya taşınmaz. Bedeli vardır: bazı kirişler donatısız kalabilir.</td></tr>
+        <tr><td>Donatı adetleri çift sayı olsun</td><td>Simetrik yerleşim için. İzin verilen adet listesi açıkken <b>liste bu tiki ezer</b>.</td></tr>
+        <tr><td>Sürekli kirişte ALT donatı devam etsin</td><td>Dizinin en ağır seçimi bütün açıklıklara uygulanır, alt donatı mesnetten kesilmez.</td></tr>
+        <tr><td>Sürekli kirişte MONTAJ devam etsin</td><td>Aynısı üst montaj için. İkisi ayrı tiktir.</td></tr>
+        <tr><td>Genişliğe bağlı zorunlu çiroz adedi</td><td>Kendi çiroz tablonuzu verirsiniz. Kesme tahkikinin istediği çiroz daha büyükse o geçerli olur.</td></tr>
+        <tr><td>Sarılma bölgesi etriye aralığını program seçsin</td><td>Kesme ve yönetmelik üst sınırından, verdiğiniz adıma aşağı yuvarlayarak.</td></tr>
+        <tr><td>Done, kirişi baş / orta / son üç kesitte versin</td><td><b>Henüz yapılmadı</b>, kutu bilerek kapalı. Ölçülen tavan kazanç alt donatıda %14,3.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Kullandığınız ayarların özeti her koşumda Excel'e ayrı bir sayfa olarak yazılır,
+    yani bir doneye altı ay sonra baktığınızda hangi tiklerle üretildiğini görürsünüz.
+  </p>
+</section>
+
+<!-- ================================================ -->
+<section id="profil">
+  <h2><span class="no">07</span>Ayarlarım</h2>
+
+  <p>
+    1. sekmenin sağ üstünde ad kutusu, <b>Ayarları Kaydet</b> ve <b>Sil</b>
+    düğmeleri var. Kendi adınızla kaydedin; sonraki açılışlarda listeden kendinizi
+    seçmeniz yeterli. Program son kullandığınız profili kendiliğinden yükler.
+  </p>
+
+  <p>
+    Kaydedilenler: yönetmelik, dört çap listesi, bütün parametre kutuları,
+    kombinasyon adları, açılım ve CSV tikleri, 3. sekmedeki her şey. Çıktı klasörü
+    bilerek kaydedilmez, o projeye özgüdür.
+  </p>
+
+  <div class="not">
+    <p>
+      <b>Güncelleme bunu bozmaz.</b> Profiller programın klasöründe değil,
+      <code>%APPDATA%\KirisDone\profiller</code> altında durur. Program silinip
+      yeniden kurulsa da yerinde kalır. Bağımsız exe ile ETABS eklentisi aynı
+      profilleri kullanır.
+    </p>
+  </div>
+
+  <p>Dosya düz metindir, elle de düzenlenebilir. Davranışı şöyle:</p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Durum</th><th>Ne olur</th></tr></thead>
+      <tbody>
+        <tr><td>Tanınmayan anahtar</td><td>Yok sayılır <b>ve</b> üzerine yazarken korunur, yani yeni sürümün ayarı eski sürümde kaybolmaz</td></tr>
+        <tr><td>Eksik anahtar</td><td>Hata değil; programın o anki varsayılanı geçerli olur</td></tr>
+        <tr><td>Bozuk değer</td><td>Yok sayılır, kutu varsayılanında kalır</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="karar">
+  <h2><span class="no">08</span>Program neye göre karar veriyor</h2>
+
+  <h3>Gerekli montaj alanı</h3>
+  <p>Açıklığı baştan başa geçen üst donatı üç adayın en büyüğüdür:</p>
+  <pre><code>gerekli montaj = en büyüğü(
+      açıklık ortası talebi
+      oran × mesnet üstü donatısı        (oran 1. sayfadan, taban 1/4)
+      asgari donatı  ρmin × bw × d
+)</code></pre>
+  <p>
+    <b>Mesnet üstü</b> değeri, ETABS talebi ile bir önceki turda <em>fiilen
+    yerleştirilen</em> üst donatının büyüğüdür. Yönetmelik açıklığı baştan başa
+    geçen donatıyı mesnetteki donatıya bağladığı için yerleştirilen esas alınır.
+    Hangi terimin kazandığını 2. sekmede montaj kutusunun üzerine gelerek
+    görebilirsiniz.
+  </p>
+
+  <h3>Talep nereden okunuyor</h3>
+  <p>
+    Kiriş üç bölgeye ayrılır ve her bölgenin en büyük talebi alınır: ilk çeyrek
+    sol uç, orta yarı açıklık, son çeyrek sağ uç. Değerler ETABS'ın
+    <b>toplam</b> sütunlarından gelir, yani eğilme ve burulma birlikte. Burulma
+    ayrıca eklenmez, zaten içindedir.
+  </p>
+  <p>
+    Bu bölme ölçülmüştür: 1535 kirişlik gerçek bir modelde uçlarda eğilme zarfının
+    kendi değerleriyle birebir tutuyor. Sonuç yine de hiçbir zaman zarfın altına
+    düşürülmez, iki kaynağın büyüğü alınır.
+  </p>
+
+  <h3>Mesnet ilavesi</h3>
+  <p>
+    Mesnetteki toplam üst talepten montajın sağladığı alan düşülür, kalanı ilave
+    karşılar. İlave mesnetin iki yanına ln/4 uzanır. Komşu kirişlerin aynı
+    mesnetteki ilavesi <b>ortaklaştırılır</b>, yani iki kirişin donatısı tek
+    çubuk takımı olarak konur.
+  </p>
+  <p>
+    İki ucu da kolona veya perdeye oturmayan kiriş <b>tali kiriş</b> sayılır ve
+    mesnet ilavesi bilerek kaldırılır. Bu satırda yazar.
+  </p>
+
+  <h3>Çiroz adedi</h3>
+  <p>
+    İki kaynağın büyüğüdür: genişlik kuralı (şantiye pratiği ya da sizin
+    tablonuz) ve kesme kapasitesinin gerektirdiği kol sayısı. Montaj ve alt
+    donatı adedi hiçbir zaman <code>2 + çiroz</code> değerinin altına inmez,
+    çünkü çiroz üstteki bir çubuğu alttaki bir çubuğa bağlar.
+  </p>
+
+  <h3>Yönetmelik maddeleri</h3>
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Kural</th><th>TS 500 / TBDY</th><th>ACI 318-19</th></tr></thead>
+      <tbody>
+        <tr><td>Sürekli üst donatı oranı</td><td class="tek">7.4.3.1(a) — 1/4</td><td class="tek">18.6.3 — 1/4</td></tr>
+        <tr><td>Mesnet alt donatısı</td><td class="tek">7.4.2.3 — %50 / %30</td><td class="tek">18.6.3 — 1/2</td></tr>
+        <tr><td>ρmin</td><td class="tek">7.4.2.1 — 0,8·fctd/fyd</td><td class="tek">9.6.1.2</td></tr>
+        <tr><td>ρmax</td><td class="tek">7.4.2.4 — %2</td><td class="tek">18.6.3.1</td></tr>
+        <tr><td>Sarılma bölgesi</td><td class="tek">7.4.4 — 2h</td><td class="tek">18.6.4</td></tr>
+        <tr><td>Sarılma bölgesinde Vc = 0</td><td class="tek">7.4.5.3 — deprem payı &gt; ½</td><td class="tek">18.6.5.2 — hep</td></tr>
+        <tr><td>Kesme üst sınırı</td><td class="tek">TS 500 8.7 ve 7.4.5.2</td><td class="tek">22.5.1.2</td></tr>
+        <tr><td>Kapasite kesmesi</td><td class="tek">7.4.5</td><td class="tek">18.6.5</td></tr>
+        <tr><td>Kısa kiriş</td><td class="tek">7.4.1.1c</td><td class="tek">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Kapasite kesmesinde <code>Ve = Vdy + (Mpi + Mpj) / ln</code> kullanılır. Mp,
+    dikdörtgen ve tek donatılı kesit kabulüyle hesaplanır; basınç donatısı ve
+    tabliye katkısı ihmal edilir, bu yüzden hafif düşük çıkar.
+  </p>
+  <p>
+    TS 500 / TBDY profilinde sarılma bölgesindeki her istasyonda deprem kesmesinin
+    payına bakılır. Pay, aynı istasyondaki ± deprem satırlarından ve <b>düşey yük
+    kombinasyonundan</b> bulunur; toplam kesmenin yarısını aşarsa <code>Vc = 0</code>
+    alınır. Düşey yük kombinasyonu seçilmezse pay bilinmez ve sarılma bölgelerinin
+    hepsinde <code>Vc = 0</code> alınır. Üst sınır
+    <code>min(0,22·fcd, 0,85·√fck)·bw·d</code>'dir. Program süneklik düzeyini sormaz,
+    yüksek kabul eder.
+  </p>
+</section>
+
+<!-- ================================================ -->
+<section id="cikti">
+  <h2><span class="no">09</span>Çıktılar</h2>
+
+  <p>Hepsi seçtiğiniz çıktı klasörüne yazılır.</p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Dosya</th><th>İçindekiler</th></tr></thead>
+      <tbody>
+        <tr><td class="tek">DONE_&lt;kat&gt;.dxf</td><td>Kat planı: her kirişin üzerinde montaj, alt, gövde ve etriye yazıları</td></tr>
+        <tr><td class="tek">ACILIM_&lt;kat&gt;.dxf</td><td>Sürekli dizilerin boy kesiti: çubuk çubuk açılım, bindirme yerleri, metraj tablosu. Alt donatıya burada <b>DÜZ</b> denir ve uzun çubuklar zincire bölünür.</td></tr>
+        <tr><td class="tek">done-listesi.xlsx</td><td><b>Done</b> sayfası her kirişin donatısı; ayrıca <b>Uyarılar</b>, <b>Kesme-Özet</b>, <b>Kesme-Hesap</b>, <b>Kapasite-Kesme</b>, <b>Ayarlar</b> ve <b>Parametreler</b> sayfaları</td></tr>
+        <tr><td class="tek">kiris done ciktilari.xlsx</td><td>Revit'e aktarım için sadeleştirilmiş tablo</td></tr>
+        <tr><td class="tek">csv\diziler.csv</td><td>Sürekli kiriş dizileri</td></tr>
+        <tr><td class="tek">csv\kirisler.csv</td><td>Kiriş geometrisi</td></tr>
+        <tr><td class="tek">csv\donatilar.csv</td><td>Her çubuk: rol, adet, çap, başlangıç ve bitiş koordinatı</td></tr>
+        <tr><td class="tek">csv\etriyeler.csv</td><td>Etriye bölgeleri ve aralıkları</td></tr>
+        <tr><td class="tek">kirdet\&lt;önek&gt;_&lt;kat&gt;.csv</td><td>kirdet programının beklediği biçim, kat başına bir dosya</td></tr>
+        <tr><td class="tek">kesme-tahkik-detay.csv</td><td>Bütün kombinasyonlar için kesme tahkiki</td></tr>
+        <tr><td class="tek">kirdet-ayarlari.csv</td><td>Kat kodları ve kotlar; elle düzenlenebilir, sonraki koşumda okunur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="not">
+    <p>
+      <b>kirdet dosyası kirişi adıyla tanımaz.</b> Adlar <code>&lt;önek&gt;.&lt;kat
+      kodu&gt;&lt;sıra&gt;</code> diye sırayla verilir ve diziler planda aşağıdan
+      yukarı, eşitse soldan sağa numaralanır. Önek ve kat kodlarını
+      <b>Kirdet Ayarları</b> düğmesinden düzenlersiniz.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="bayrak">
+  <h2><span class="no">10</span>Uyarı ve bayrak sözlüğü</h2>
+
+  <p>
+    Her kiriş satırı kendi bayraklarını taşır; Excel'de ve 2. sekmede görünürler.
+    Programın kuralı şudur: <b>bir ödün verildiyse mutlaka yazılır</b>, sessiz
+    geçilmez.
+  </p>
+
+  <div class="tablo-sar">
+    <table>
+      <thead><tr><th>Bayrak</th><th>Anlamı ve ne yapmalı</th></tr></thead>
+      <tbody>
+        <tr><td class="tek">MONTAJ IKI SIRA<br>ALT DONATI IKI SIRA</td><td>Donatı tek sıraya sığmadı. Faydalı yükseklik düşer ve program bunu telafi etmez, çünkü gereken alan ETABS'tan gelir. Kesiti gözden geçirin.</td></tr>
+        <tr><td class="tek">MESNET USTU 2 SIRA</td><td>Montaj ve ilave birlikte tek sıraya sığmıyor.</td></tr>
+        <tr><td class="tek">MESNET ILAVESI SIGMIYOR</td><td>Gereken ilave kesite yerleştirilemedi. Kesit büyütülmeli veya çap listesi gözden geçirilmeli.</td></tr>
+        <tr><td class="tek">MONTAJ CAPI YETERSIZ</td><td>Seçili çap listesi yetmiyor. Program gereken en küçük çapı ve <b>neden</b> gerektiğini yazar.</td></tr>
+        <tr><td class="tek">SECILI ADETTE CAPLARIN<br>HICBIRI YETMIYOR</td><td>Adet listesindeki her adet tek tek denendi, hiçbiri tutmadı. Sebep satırda yazılıdır.</td></tr>
+        <tr><td class="tek">ADET TABLOSU KULLANILAMADI</td><td>Yazdığınız adetlerin hiçbiri o kirişin çiroz tabanını sağlamıyor; program serbest seçime döndü.</td></tr>
+        <tr><td class="tek">ADETLER AYRILDI</td><td>Eşitlik tiki kapalı, montaj ve alt kendi talebine indi.</td></tr>
+        <tr><td class="tek">MONTAJ ADEDI YUKSELTILDI</td><td>Alt ile montaj arasındaki fark sınırı aşıyordu; alt indirilemeyeceği için montaj yükseltildi.</td></tr>
+        <tr><td class="tek">ESITLIK SAGLANAMADI</td><td>Adetleri eşitlemek için gereken donatı kesite sığmıyor.</td></tr>
+        <tr><td class="tek">TALI KIRIS</td><td>İki ucu da kolona veya perdeye oturmuyor; ikincil taşıyıcı sayıldı ve mesnet ilavesi kaldırıldı.</td></tr>
+        <tr><td class="tek">BURULMA</td><td>Bu kirişte burulma var; talep zaten toplam değerden okunuyor, bilgi amaçlıdır.</td></tr>
+        <tr><td class="tek">KESME: Vmax asildi</td><td>Kesit kesme kapasitesini aşıyor. Donatı ekleyerek çözülmez, <b>kesit büyütülmeli</b>.</td></tr>
+        <tr><td class="tek">ρmax ASILDI</td><td>Donatı oranı üst sınırı aştı. Yine kesit sorunudur.</td></tr>
+        <tr><td class="tek">KOORDINAT BULUNAMADI</td><td>Kirişin düğüm koordinatı okunamadı, DXF'e çizilemez.</td></tr>
+        <tr><td class="tek">ELLE SECILDI</td><td>Done 2. sekmeden verildi, program seçimi değil.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="uyari">
+    <p>
+      <b>Kesit adı çözülemezse.</b> Kesit tanım tablosu export'ta yoksa ölçüler
+      addan ayrıştırılır ve addaki sayılar <b>santim</b> kabul edilir. Kabul edilen
+      ayraçlar <code>X x * / ×</code>. Ad bu kalıpta değilse o kirişler donatısız
+      kalır ve DXF'e çizilmez. Çözümü basit: export'a kesit tanım tablosunu ekleyin.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================ -->
+<section id="sinir">
+  <h2><span class="no">11</span>Bilinen sınırlar</h2>
+
+  <ul>
+    <li><b>Üç kesitli çözüm</b> henüz yapılmadı. Kutu ekranda var ama kapalı.</li>
+    <li><b>Eurocode</b> profili yok. TS 500 / TBDY ve ACI 318 var.</li>
+    <li><b>Kalıp planı eşleme</b> modülünün okuyucusu hazır, eşleme ve fark raporu yapılmadı.</li>
+    <li><b>Mp hesabı</b> dikdörtgen ve tek donatılı kesit kabulüyle; basınç donatısı ve tabliye katkısı ihmal ediliyor, sonuç hafif düşük.</li>
+    <li><b>Çubuk boyları, bindirme yerleri ve kanca detayları</b> çizimde var ama otomatik karşılaştırmada yalnız yazılar denetleniyor, geometri denetlenmiyor.</li>
+    <li><b>Dönük kolonlar</b> için Local Axes tablosu yoksa gömme derinliği yanlış hesaplanır.</li>
+  </ul>
+
+  <div class="not">
+    <p>
+      <b>Bir şey ters giderse.</b> Önce İşlem Kaydı penceresindeki uyarılara, sonra
+      <code>done-listesi.xlsx</code> içindeki <b>Uyarılar</b> sayfasına bakın.
+      Program neyi neden yapamadığını hemen hemen her durumda yazıyor.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  KirisDone v7 · TS 500 / TBDY 2018 ve ACI 318-19 · MG/2026
+</footer>
+
+</div>

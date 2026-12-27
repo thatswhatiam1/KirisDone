@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    KirisDone MCP sunucusu (2026-12-27).
+
+    Claude gibi bir MCP istemcisi bu exe'yi stdio uzerinden baslatir. Sunucu ACIK ETABS'a
+    baglanir (kendisi ETABS baslatmaz, analiz/tasarim yapmaz - yalniz okur), eklentinin
+    "DONE Uret" dugmesinin yaptigini kullanicinin SON profiliyle yapar ve ciktilari yazar.
+
+    Protokol elle yazildi (JSON-RPC 2.0, satir basina bir mesaj) - cozumun "sifir NuGet"
+    kurali korunuyor; yalniz System.Text.Json.
+
+    Hesap mantigi DEGISMEZ: Core + Ui (gizli pencere, EtabsToplu'daki gibi) + Etabs + eklentinin
+    ModelGirdisi aynen kullanilir.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KirisDoneMcp</AssemblyName>
+    <RootNamespace>KirisDone.Mcp</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\KirisDone-port\src\KirisDone.Core\KirisDone.Core.csproj" />
+    <ProjectReference Include="..\..\KirisDone-port\src\KirisDone.Ui\KirisDone.Ui.csproj" />
+    <ProjectReference Include="..\..\KirisDone-port\src\KirisDone.Etabs\KirisDone.Etabs.csproj" />
+    <ProjectReference Include="..\..\KirisDone-port\src\KirisDonePlugin\KirisDonePlugin.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\KirisDone-port\build\CsiApiReference.props" />
+
+</Project>

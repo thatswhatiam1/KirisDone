@@ -1,0 +1,30 @@
+SENTETIK SINAMA (2026-11-09)
+============================
+
+Gercek modele gerek kalmadan KirisDone'u sinar:
+
+  uret.py     ETABS disa aktarimiyla AYNI bicimde .xlsx model uretir. 9 senaryo:
+              konut, ofis, yassi, derin (+perde), eksenel (kolon gibi), dar,
+              konsol (+tali), perdeli, karisik. 25x50'den 120x32 yassiya, 80x150
+              derine; 1.5-10 m aciklik; basinc ve cekme eksenel kuvvet.
+  kosucu\     Programi arayuzsuz calistirir, BUTUN ciktilari yazar (Excel, DXF,
+              acilim, CSV, kirdet) ve her kirisin sonucunu JSON'a doker.
+  denetci.py  BAGIMSIZ denetci: ETABS talebini xlsx'ten kendisi okur; sira /
+              aralik / TBDY oranlari / kesme Vr / P-M3 (lif yontemi) / konsol
+              ucu / ilave boyu / cap listesi ... yeniden hesaplar.
+  matris.py   Senaryo x tohum x 16 AYAR SURUMU (puanli, ikinci sira yasak,
+              surekli, oran 0.25/0.80, net aralik 25/40, fck 25, DTS 3-4,
+              dar cap listesi ...).
+  rastgele.py Her tohumda kesit / aciklik / ayar bilesimi rastgele (fuzz).
+  elle.py     2. sayfa (Done duzenle) secimlerini done-elle.csv ile verir; secimin
+              done satirina, acilima, DONE paftasina, kesitlere ve Excel'e
+              yansidigini denetler (uygulanmadiysa bayrakta UYGULANMADI olmali).
+  bozuk.py    Bilerek bozulmus girdi (eksik tablo, bos hucre, virgullu sayi,
+              cozulemeyen kesit, sifir boy ...): program cokmemeli.
+
+Bulgu turleri:
+  SESSIZ   - program sorunu SOYLEMIYOR: gercek hata. Hedef: 0.
+  bayrakli - program biliyor ve uyariyor (kesit yetersiz, oran asildi ...).
+
+Calistirma (Windows): SINA.cmd   (gerekenler: .NET 8 SDK, Python 3, openpyxl, ezdxf)
+Tek model:  python denetci.py model.xlsx sonuc.json

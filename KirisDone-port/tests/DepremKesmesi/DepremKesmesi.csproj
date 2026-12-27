@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TBDY 7.4.5.2 (0.85 bw d kok fck) ve 7.4.5.3 (sarilma bolgesinde Vc = 0):
+       kural, depremli pay olcusu, ciroz tasarimi, tahkik, uyari metni ve Excel
+       formulu AYNI sonucu vermeli (2026-12-27). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KirisDone.Core\KirisDone.Core.csproj" />
+  </ItemGroup>
+
+</Project>

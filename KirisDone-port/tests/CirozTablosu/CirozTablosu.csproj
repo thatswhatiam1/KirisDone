@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ayarlar 3. sayfa "Genisilige bagli zorunlu ciroz adedini ben vereyim"
+       tiki: tablo cirozu ARTIRABILMELI ve AZALTABILMELI. 2026-10-10'da kesme
+       tarafi gomulu kurali sabit kullandigi icin tablo azaltamiyordu. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KirisDone.Core\KirisDone.Core.csproj" />
+  </ItemGroup>
+
+</Project>

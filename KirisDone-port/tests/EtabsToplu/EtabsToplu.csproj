@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bassiz ETABS kosumu: bir .e2k/.edb modelini ETABS API ile acar, cozer, betonarme tasarimi
+       yaptirir ve KirisDone'u eklentinin yaptigi gibi (acik modelden, kullanicinin son profiliyle)
+       calistirir. KirisDone ve eklenti DEGISMEZ; bu arac onlari bir insanin yapacagi sirayla kullanir. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>EtabsToplu</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KirisDone.Core\KirisDone.Core.csproj" />
+    <ProjectReference Include="..\..\src\KirisDone.Ui\KirisDone.Ui.csproj" />
+    <ProjectReference Include="..\..\src\KirisDone.Etabs\KirisDone.Etabs.csproj" />
+    <ProjectReference Include="..\..\src\KirisDonePlugin\KirisDonePlugin.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\CsiApiReference.props" />
+
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ETABS API'sini bilen TEK katman. Arayuz ve cekirdek bunu yalnizca
+    ITabloKaynagi arkasindan gorur; boylece donati mantigi ETABS'siz
+    calistirilabilir ve sinanabilir kalir.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KirisDone.Etabs</AssemblyName>
+    <RootNamespace>KirisDone.Etabs</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KirisDone.Core\KirisDone.Core.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\CsiApiReference.props" />
+
+</Project>

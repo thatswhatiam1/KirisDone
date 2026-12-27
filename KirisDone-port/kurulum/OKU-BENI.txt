@@ -1,0 +1,162 @@
+﻿KirisDone - kurulum paketi
+==========================
+
+Bu klasör, KirisDone'u BAŞKA BİR BİLGİSAYARA kurmak için gereken her şeyi
+içerir. Klasörün TAMAMINI kopyala (tek dosyayı değil).
+
+Sürüm: v12 (2026-11-09). Ne değiştiği SURUM.txt'te. Bu sürümün ürettiği
+Excel'in "Parametreler" sayfasında ve DONE DXF lejandında "v12" yazar.
+
+İNTERNET GEREKMEZ. Paket hazır derlenmiş gelir; hedef bilgisayarda .NET
+SDK, Visual Studio ya da indirme gerekmez.
+
+
+NE VAR BU KLASÖRDE
+------------------
+
+  KUR.cmd        ETABS eklentisini kurar (çift tıkla)
+  eklenti\       ETABS'in içine gömülen sürüm
+  bagimsiz\      ETABS'siz de çalışan KirisDone.exe
+  SURUM.txt      bu paketin ne zaman, neyden üretildiği
+
+
+ÖNKOŞULLAR
+----------
+
+ETABS EKLENTİSİ için:
+  - ETABS 23 (veya .NET 8 tabanlı bir ETABS sürümü)
+  - Ayrıca .NET kurmaya GEREK YOK. ETABS 23'ün kendisi .NET 8 +
+    WindowsDesktop üzerinde çalışıyor; eklenti onun çalışma zamanını
+    kullanıyor.
+
+BAĞIMSIZ EXE için:
+  - Normalde HİÇBİR ŞEY: exe .NET'i kendi içinde taşır (bagimsiz
+    klasörü bu yüzden büyük). SURUM.txt'nin sonunda "Bagimsiz exe : .NET
+    icinde" yazar.
+  - Orada ".NET 8 Desktop Runtime ISTER" yazıyorsa paket internetsiz
+    hazırlanmıştır; o zaman hedefte .NET 8 Desktop Runtime (x64) kurulu
+    olmalı. BASLAT.cmd bunu kendisi kontrol edip söyler.
+  - ETABS'in kurulu olması gerekmez; ETABS'tan alınmış .xlsx export
+    dosyasıyla çalışır.
+
+
+KUR.cmd NE KONTROL EDER
+-----------------------
+
+Kurmadan önce üç şeye bakar ve uygun değilse HİÇBİR ŞEY KURMAZ:
+
+  1. ETABS açık mı?  Açıksa DLL'ler kilitlidir, üzerine yazılamaz.
+  2. ETABS kurulu mu?  Sadece "ETABS" ile başlayan klasörlere bakar -
+     aynı dizindeki SAP2000/SAFE/CSiBridge de CSiAPIv1.dll içerdiği için.
+  3. ETABS'in .NET sürümü yeterli mi?  Eklenti net8.0 olarak derlendi.
+     .NET'te ileri uyumluluk var (net8.0 bir DLL, .NET 9/10 üstünde de
+     çalışır) ama GERİYE yok: .NET Framework tabanlı ya da net6/net7
+     üstünde koşan bir ETABS bu DLL'i hiç yükleyemez. Böyle bir durumda
+     betik açıkça söyleyip durur - yarım kurulum bırakmaz.
+
+Bu yüzden hedef bilgisayarda ETABS sürümünü önceden araştırman gerekmez;
+KUR.cmd sana söyler.
+
+
+KURULUM - ETABS EKLENTİSİ
+-------------------------
+
+  1. ETABS'i KAPAT (açıkken DLL'ler kilitli, üzerine yazılamaz)
+  2. KUR.cmd'ye çift tıkla
+     -> dosyalar C:\ETABSPlugins\KirisDone-v5 klasörüne kopyalanır
+  3. ETABS'i aç
+  4. Tools > Add/Show Plugins
+  5. Varsa ESKİ "KirisDone" kaydını SİL
+  6. Add > C:\ETABSPlugins\KirisDone-v5\KirisDonePlugin.dll > OK
+  7. Tools menüsünden çalıştır
+
+Sonraki güncellemelerde 4-6. adımlar GEREKMEZ: kayıt hep aynı yeri
+gösterdiği için sadece ETABS'i kapatıp KUR.cmd'yi çalıştırmak yeter.
+
+
+KURULUM - BAĞIMSIZ EXE
+----------------------
+
+Kurulum yok. "bagimsiz" klasörünü istediğin yere kopyala, klasörü
+BİR BÜTÜN olarak taşı (exe yanındaki DLL'lere ihtiyaç duyuyor) ve
+BASLAT.cmd'ye çift tıkla.
+
+Exe .NET'i içinde taşıyorsa BASLAT.cmd programı doğrudan açar.
+Taşımıyorsa önce .NET Desktop Runtime'ı kontrol eder; yoksa ne
+gerektiğini düz Türkçe söyler.
+
+Komut satırından toplu koşum:
+
+  KirisDone.exe --toplu <girdi.xlsx> <çıktı klasörü> <düşey komb> <D'li komb>
+
+Örnek:
+
+  KirisDone.exe --toplu "proje-A-cikti.xlsx" "C:\cikti" UDConS2 UDConS4
+
+Seçenek taraması (hangi çap/parametre ne kazandırıyor):
+
+  KirisDone.exe --oyna <girdi.xlsx> <düşey komb> <D'li komb>
+
+
+SIK KARŞILAŞILAN İKİ SORUN
+--------------------------
+
+"Eklenti Tools menüsünde görünmüyor"
+  Kayıt yapılmamıştır. Yukarıdaki 4-6. adımları uygula. Kaydın
+  gösterdiği yol C:\ETABSPlugins\KirisDone-v5\KirisDonePlugin.dll
+  olmalı; eski bir kurulumdan kalan başka bir yolu gösteriyorsa sil.
+
+"InvalidCastException" / eklenti açılırken düşüyor
+  Kurulum klasöründe CSiAPIv1.dll varsa bu olur - ETABS o tipleri
+  zaten yüklüyor, ikinci kopya çakışıyor. O dosyayı sil.
+  KUR.cmd bunu zaten otomatik siliyor.
+
+
+ÜRETİLEN DXF'LER
+----------------
+
+  DONE_<kat>.dxf          kat planı - donatı etiketleriyle. Kiriş kimliği
+                          ETABS UniqueName'idir (2577 gibi), Label değil;
+                          modelde "Select by Unique Name" ile aranabilir.
+  ACILIM_<kat>.dxf        kiriş açılımı - tam pafta (kalıp, kesit,
+                          kolon adları, ölçü zinciri, çubuk listesi ve
+                          sağda METRAJ tablosu). Çubuk listesinde aynı
+                          çubuğun parçaları tek satırda, kiriş boyunca
+                          lineer devam eder.
+
+
+BURULMA (TORSION)
+-----------------
+
+Eğilme zarfı (Concrete Beam Flexure Envelope) yalnızca ±M'den gelen As'i
+verir; BURULMA İÇİNDE YOKTUR.
+
+Burulmanın da hesaba girmesi için ETABS export'una şu tabloyu ekleyin:
+
+  Concrete Beam Design Summary
+
+Bu tablo toplam donatıları taşır (AsTopTotal / AsBotTotal / AtTrnTotal),
+yani eğilme+burulma ve kesme+burulma. Program tabloyu bulursa günlükte
+kaç istasyonda burulma donatısı istendiğini yazar; bulamazsa "BURULMA
+hesaba KATILMIYOR" uyarısı verir.
+
+Burulmanın BOYUNA payı montaj ve alt donatı talebine eklenir, seçim ona
+göre yapılır. ENİNE payı otomatik karşılanmaz, bayraklanır: burulmayı
+yalnızca kapalı dış etriye taşır, çiroz saymaz - etriye aralığı elle
+kontrol edilmelidir.
+
+
+GİRDİ TABLOLARI
+---------------
+
+Eklenti canlı modelden okur; hesap için beton kiriş tasarımının
+KOŞTURULMUŞ olması gerekir (özellikle "Concrete Beam Flexure Envelope"
+tablosu). Model açıkken eklentideki "Modeldeki tabloları listele..."
+düğmesi, ihtiyaç duyulan her tablonun modeldeki gerçek adını ve
+eşleşmeyen sütunları tek seferde döker - hata alırsan ilk oraya bak.
+
+Mesnetlerdeki kolon boyutları okunabilirse (Column Object Connectivity +
+Frame Assignments - Local Axes tabloları) kenetlenme kancaları gerçek
+gömme derinliğinden hesaplanır ve kolon adları açılıma yazılır. Bu
+tablolar yoksa program yine çalışır, düz kenetlenme varsayar ve
+günlükte bunu söyler.

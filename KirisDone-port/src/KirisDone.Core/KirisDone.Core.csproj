@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Donati mantiginin tamami burada. Bu proje ETABS'i BILMEZ ve WinForms'a
+    bagimli DEGILDIR; boylece hem ETABS plugin'i hem bagimsiz exe ayni
+    cekirdegi cagirir ve mantik ETABS'siz test edilebilir.
+
+    net8.0 (netstandard2.0 degil): netstandard2.0 NETStandard.Library paketini
+    indirmek zorunda, bu da "sifir NuGet" kuralini bozardi.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KirisDone.Core</AssemblyName>
+    <RootNamespace>KirisDone.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

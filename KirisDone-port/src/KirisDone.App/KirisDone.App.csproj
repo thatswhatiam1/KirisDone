@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Bagimsiz masaustu programi - KirisDone.exe.
+    Is mantigi yok: arayuzu dosya girdisiyle acar.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KirisDone</AssemblyName>
+    <RootNamespace>KirisDone.App</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+
+    <!--
+      Program net8.0 hedefliyor. VARSAYILAN davranis "Minor": .NET 8.x
+      kurulu degilse, makinede .NET 9 veya 10 OLSA BILE calismaz. Ucretsiz
+      dagitilan bir programda bu gereksiz bir engel - LatestMajor ile daha
+      yeni bir surum varsa onun uzerinde kosar.
+
+      ETABS eklentisi bundan etkilenmez: o bir KUTUPHANE, ETABS'in zaten
+      yuklu calisma zamanina giriyor.
+    -->
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KirisDone.Ui\KirisDone.Ui.csproj" />
+  </ItemGroup>
+
+</Project>
