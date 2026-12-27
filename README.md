@@ -1,5 +1,19 @@
 # KirisDone — TBDY 2018 / TS 500'e göre kiriş donesi üreten MCP sunucusu ve ETABS eklentisi
 
+<img src="docs/cizim.png" align="right" width="200" alt="">
+
+Kiriş donatılarını optimize ederken size yardımcı olan; yapay zekâyı ve ETABS çıktılarını, TBDY
+kuralları gözlüğünü hiç çıkarmadan denetleyen bir optimizasyon programı.
+
+Bu program, gelişmekte olan yapay zekânın ilk, henüz ilkel ürünlerinden biri. Daha önce Excel
+aracılığıyla oluşturulan tercihler, şimdi yapay zekânın gücü ve öngörüleri sayesinde yeniden
+geliştirildi. Vibe coding ile oluşturulan MCP sunucuları ve kod betikleri, daha önce hazırlanan
+Excel dosyaları ve mühendis tercihleriyle güçlendirildi.
+
+Sanırım bunlar ilk adımlar!
+
+<br clear="right">
+
 [Türkçe](#türkçe) · [English](#english)
 
 > **KirisDone yalnızca bir programdır.** Önerir, hesaplar, çizer; **bütün sorumluluk programı
@@ -13,6 +27,20 @@
 **Lisans / License:** [PolyForm Noncommercial 1.0.0](LICENSE.md). Kaynak açık (source-available);
 ticari olmayan kullanım serbest. **Ticari kullanım yazarın yazılı iznine bağlıdır:**
 mgocer@gocerm.com → [COMMERCIAL.md](COMMERCIAL.md)
+
+### Arayüz · Interface
+
+Görüntüler programın kendi sınama aracıyla üretilen sentetik bir örnek binadan (3 kat, 93 kiriş);
+gerçek bir projeye ait değildir. *Screenshots use a synthetic example building, not a real project.*
+
+![Ana pencere: girdi dosyası, donatı çapları, parametreler ve işlem kaydı](docs/arayuz-done-uret.png)
+*Ana pencere (Done Üret): girdi, kullanılabilir çaplar, TBDY parametreleri, kombinasyonlar ve işlem kaydı.
+Main window: input, available bar diameters, TBDY parameters, load combinations and the run log.*
+
+![Done Düzenle: kat planı, kiriş açılımı ve adet × çap matrisi](docs/arayuz-done-duzenle.png)
+*Done Düzenle: kat planından kiriş seçimi, kirişin donatı açılımı ve adet × çap matrisi
+(yeşil uygulanabilir, kırmızı uygulanamaz). Done editor: pick a beam on the floor plan, see its
+reinforcement layout and the count × diameter matrix (green feasible, red not).*
 
 ---
 
@@ -103,6 +131,12 @@ sorumlu tutulamaz. Tam metin: [SORUMLULUK-REDDI.md](SORUMLULUK-REDDI.md).
 ---
 
 ## English
+
+An optimization program that assists you while you optimize beam reinforcement, checking both the
+AI and the ETABS outputs without ever taking off its TBDY glasses. It is one of the first, still
+primitive products of a developing AI. Preferences that were once built in Excel have been
+redeveloped with the power and foresight of AI. The MCP server and scripts, made with vibe coding,
+are reinforced by earlier Excel work and engineering preferences. These are, I think, the first steps!
 
 ### Purpose
 
